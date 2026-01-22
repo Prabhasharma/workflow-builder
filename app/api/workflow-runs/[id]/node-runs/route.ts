@@ -1,12 +1,18 @@
+
+
+
+
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 import { NextRequest, NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
+import { getPrisma } from '@/lib/prisma';
 
 export async function POST(request: NextRequest, context: any) {
   try {
     const body = await request.json();
     const workflowRunId = context.params?.id;
     const { nodeId, nodeType } = body;
-
+    const prisma = getPrisma();
     const nodeRun = await prisma.nodeRun.create({
       data: {
         workflowRunId,

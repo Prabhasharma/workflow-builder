@@ -1,7 +1,17 @@
+
+
+
+
+
+
+
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 import { NextRequest, NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
+import { getPrisma } from '@/lib/prisma';
 
 export async function GET() {
+  const prisma = getPrisma();
   // Return recent workflow runs
   const runs = await prisma.workflowRun.findMany({
     orderBy: { startedAt: 'desc' },
@@ -23,7 +33,7 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const workflowName = body.workflowName ?? 'Unnamed Workflow';
-
+    const prisma = getPrisma();
     const run = await prisma.workflowRun.create({
       data: {
         workflowName,

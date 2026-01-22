@@ -1,5 +1,5 @@
 import { task, tasks } from '@trigger.dev/sdk/v3';
-import { prisma } from '@/lib/prisma';
+import { getPrisma } from '@/lib/prisma';
 
 type NodeLike = any;
 
@@ -11,6 +11,7 @@ export const workflowExecutionTask = task({
     const nodes = Array.isArray(payload.nodes) ? payload.nodes : [];
     const edges = Array.isArray(payload.edges) ? payload.edges : [];
 
+
     // Build parent dependency map from edges
     const parentMap = new Map<string, string[]>();
     nodes.forEach((n) => parentMap.set(n.id, []));
@@ -19,6 +20,9 @@ export const workflowExecutionTask = task({
       targets.push(e.source);
       parentMap.set(e.target, targets);
     });
+
+    // Get Prisma client instance when needed
+    const prisma = getPrisma();
 
     const completed = new Set<string>();
 

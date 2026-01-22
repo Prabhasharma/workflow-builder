@@ -1,5 +1,8 @@
+
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 import { NextRequest, NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
+import { getPrisma } from '@/lib/prisma';
 
 export async function PATCH(request: NextRequest, context: any) {
   try {
@@ -10,6 +13,7 @@ export async function PATCH(request: NextRequest, context: any) {
     if (body.status) data.status = body.status;
     if (body.finishedAt !== undefined) data.finishedAt = new Date(body.finishedAt);
 
+    const prisma = getPrisma();
     const updated = await prisma.workflowRun.update({ where: { id }, data });
 
     return NextResponse.json({ ok: true, updated });
