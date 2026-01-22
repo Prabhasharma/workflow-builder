@@ -63,13 +63,13 @@ export default function TopBar({ nodes, edges, status, onRunWorkflow, workflowNa
   const statusDisplay = getStatusDisplay();
 
   return (
-    <div className="h-16 bg-[#0B0F14] border-b border-[#1F2937] flex items-center justify-between px-6">
+    <div className="h-12 md:h-16 bg-[#0B0F14] border-b border-[#1F2937] flex items-center justify-between px-2 md:px-6 fixed top-0 left-0 right-0 z-10">
       {/* Left side - Workflow Name */}
-      <div className="flex items-center space-x-4">
+      <div className="flex items-center space-x-2 md:space-x-4">
         {/* Mobile menu button */}
         <button
           onClick={() => (onToggleLeft ? onToggleLeft() : undefined)}
-          className="md:hidden mr-2 p-2 rounded-md hover:bg-[#1a1f2e] text-gray-400"
+          className="md:hidden mr-1 p-2 rounded-md hover:bg-[#1a1f2e] text-gray-400"
           aria-label="Toggle nodes sidebar"
         >
           <Menu className="w-5 h-5" />
@@ -90,7 +90,7 @@ export default function TopBar({ nodes, edges, status, onRunWorkflow, workflowNa
           />
         ) : (
           <h1
-            className="text-lg font-semibold text-gray-100 cursor-pointer hover:text-white transition-colors px-3 py-1 rounded hover:bg-[#1a1f2e]"
+            className="text-base md:text-lg font-semibold text-gray-100 cursor-pointer hover:text-white transition-colors px-2 md:px-3 py-1 rounded hover:bg-[#1a1f2e]"
             onClick={() => setIsEditingName(true)}
           >
             {workflowName}
@@ -99,7 +99,7 @@ export default function TopBar({ nodes, edges, status, onRunWorkflow, workflowNa
       </div>
 
       {/* Right side - Status and Actions */}
-      <div className="flex items-center space-x-6">
+      <div className="flex items-center space-x-2 md:space-x-6">
         {/* Mobile settings button */}
         <button
           onClick={() => (onToggleRight ? onToggleRight() : undefined)}
@@ -109,9 +109,9 @@ export default function TopBar({ nodes, edges, status, onRunWorkflow, workflowNa
           <Settings className="w-5 h-5" />
         </button>
         {/* Status Indicator */}
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center space-x-1 md:space-x-2">
           {statusDisplay.icon}
-          <span className={`text-sm font-medium ${statusDisplay.color}`}>
+          <span className={`text-xs md:text-sm font-medium ${statusDisplay.color}`}>
             {statusDisplay.text}
           </span>
         </div>
@@ -120,14 +120,14 @@ export default function TopBar({ nodes, edges, status, onRunWorkflow, workflowNa
         <button
           onClick={handleRunWorkflow}
           disabled={status === 'running'}
-          className="flex items-center space-x-2 px-5 py-2.5 bg-[#6366F1] text-white rounded-lg font-medium hover:bg-[#5558E3] focus:outline-none focus:ring-2 focus:ring-[#6366F1] focus:ring-offset-2 focus:ring-offset-[#0B0F14] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-[#6366F1]/20"
+          className="flex items-center space-x-1 md:space-x-2 px-3 md:px-5 py-2 bg-[#6366F1] text-white rounded-lg font-medium hover:bg-[#5558E3] focus:outline-none focus:ring-2 focus:ring-[#6366F1] focus:ring-offset-2 focus:ring-offset-[#0B0F14] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-[#6366F1]/20"
         >
           <Play className="w-4 h-4" />
-          <span>Run Workflow</span>
+          <span className="text-xs md:text-base">Run</span>
         </button>
 
         {/* User Button */}
-        <div className="border-l border-[#1F2937] pl-6">
+        <div className="border-l border-[#1F2937] pl-2 md:pl-6 hidden md:block">
           <UserButton afterSignOutUrl="/login" />
         </div>
       </div>

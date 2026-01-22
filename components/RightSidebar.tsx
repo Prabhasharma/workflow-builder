@@ -18,7 +18,7 @@ export default function RightSidebar({ selectedNode, workflowHistory, mobileOpen
   return (
     <>
       {/* Desktop */}
-      <div className="hidden md:flex w-80 bg-[#0B0F14] border-l border-[#1F2937] flex-col" style={{ height: 'calc(100vh - 4rem)' }}>
+      <div className="hidden md:flex w-80 bg-[#0B0F14] border-l border-[#1F2937] flex-col h-full">
       {/* Header */}
       <div className="p-4 border-b border-[#1F2937]">
         <h2 className="text-lg font-semibold text-gray-100">

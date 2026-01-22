@@ -10,7 +10,7 @@ interface TextNodeData {
 
 function TextNode({ data, selected }: NodeProps<TextNodeData>) {
   return (
-    <div className={`bg-[#1a1f2e] border-2 rounded-lg shadow-lg min-w-[250px] transition-all ${
+    <div className={`bg-[#1a1f2e] border-2 rounded-lg shadow-lg min-w-[180px] md:min-w-[250px] transition-all ${
       selected ? 'border-[#6366F1]' : 'border-[#4B5563]'
     }`}>
       <Handle
@@ -19,13 +19,13 @@ function TextNode({ data, selected }: NodeProps<TextNodeData>) {
         className="!w-3 !h-3 !bg-[#6366F1] !border-2 !border-white"
       />
       
-      <div className="p-4">
-        <div className="flex items-center space-x-2 mb-3">
-          <span className="text-xl">📝</span>
-          <span className="font-semibold text-gray-100 text-sm">Text Node</span>
+      <div className="p-2 md:p-4">
+        <div className="flex items-center space-x-2 mb-2 md:mb-3">
+          <span className="text-lg md:text-xl">📝</span>
+          <span className="font-semibold text-gray-100 text-xs md:text-sm">Text Node</span>
         </div>
         <textarea
-          className="w-full p-2 bg-[#0B0F14] border border-[#4B5563] rounded text-sm text-gray-200 placeholder-gray-500 resize-none focus:outline-none focus:border-[#6366F1] transition-colors"
+          className="w-full p-1 md:p-2 bg-[#0B0F14] border border-[#4B5563] rounded text-xs md:text-sm text-gray-200 placeholder-gray-500 resize-none focus:outline-none focus:border-[#6366F1] transition-colors"
           placeholder="Enter text..."
           defaultValue={data?.text || ''}
           rows={3}

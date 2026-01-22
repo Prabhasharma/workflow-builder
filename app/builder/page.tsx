@@ -117,7 +117,7 @@ export default function BuilderPage() {
   if (!mounted) return null;
 
   return (
-    <div className="h-screen flex flex-col">
+    <div className="h-full flex flex-col">
       <TopBar 
         nodes={nodes}
         edges={edges}

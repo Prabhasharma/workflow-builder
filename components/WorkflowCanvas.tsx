@@ -275,7 +275,7 @@ export default function WorkflowCanvas({
   return (
     <div
       ref={reactFlowWrapper}
-      className="workflow-canvas-wrapper bg-[#0B0F14] overflow-hidden absolute md:static md:flex-1 inset-0 w-screen md:w-auto z-0"
+      className="workflow-canvas-wrapper bg-[#0B0F14] overflow-hidden relative md:static md:flex-1 inset-0 w-full h-full md:w-auto md:h-auto z-0 md:p-4"
     >
       <ReactFlow
         nodes={nodes}
@@ -301,7 +301,7 @@ export default function WorkflowCanvas({
           animated: false,
           style: { stroke: '#4B5563', strokeWidth: 2 },
         }}
-        className="workflow-canvas w-screen h-full"
+        className="workflow-canvas w-full h-full"
       >
         <Background
           variant={BackgroundVariant.Dots}
@@ -330,8 +330,11 @@ export default function WorkflowCanvas({
         />
 
         {nodes.length === 0 && (
-          <Panel position="top-center" className="mt-8">
-            <div className="text-center text-gray-500 pointer-events-none">
+          <Panel position="top-center" className="mt-2 md:mt-8">
+            <div className="text-center text-gray-500 pointer-events-none md:hidden">
+              <p className="text-xs font-medium">Drag a node to start your workflow</p>
+            </div>
+            <div className="text-center text-gray-500 pointer-events-none hidden md:block">
               <p className="text-lg font-medium">Drag and drop nodes from the sidebar</p>
               <p className="text-sm mt-1 text-gray-600">to start building your workflow</p>
             </div>
@@ -388,32 +391,36 @@ export default function WorkflowCanvas({
             margin: 0 !important;
             padding: 0 !important;
             width: 100vw !important;
+            height: 100dvh !important;
             overflow-x: hidden !important;
             -webkit-overflow-scrolling: touch !important;
+            background: #0B0F14 !important;
           }
-
           .workflow-canvas-wrapper {
             position: fixed !important;
             left: 0 !important;
             right: 0 !important;
-            top: 4rem !important; /* matches TopBar h-16 */
+            top: 0 !important;
             bottom: 0 !important;
             width: 100vw !important;
-            height: calc(100vh - 4rem) !important;
+            height: 100dvh !important;
             max-width: none !important;
             margin: 0 !important;
-            padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left) !important;
+            padding-top: 48px !important;
+            padding-bottom: 0 !important;
+            padding-left: env(safe-area-inset-left) !important;
+            padding-right: env(safe-area-inset-right) !important;
             z-index: 0 !important;
+            background: #0B0F14 !important;
           }
-
           .workflow-canvas {
             width: 100vw !important;
-            height: 100% !important;
+            height: calc(100dvh - 48px) !important;
             overflow: hidden !important;
             touch-action: none !important;
             pointer-events: auto !important;
+            background: #0B0F14 !important;
           }
-
           .workflow-canvas .react-flow__viewport {
             touch-action: none !important;
             pointer-events: auto !important;

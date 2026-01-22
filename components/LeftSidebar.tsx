@@ -49,8 +49,7 @@ export default function LeftSidebar({ mobileOpen = false, onClose }: LeftSidebar
       <div 
         className={`hidden md:flex relative bg-[#0B0F14] border-r border-[#1F2937] transition-all duration-300 ease-in-out flex flex-col ${
           isCollapsed ? 'w-16' : 'w-64'
-        }`}
-        style={{ height: 'calc(100vh - 4rem)' }}
+        } h-full`}
       >
       {/* Header */}
       <div className="flex items-center justify-between p-4 border-b border-[#1F2937]">
