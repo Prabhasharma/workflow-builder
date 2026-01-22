@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../../../../../trigger/test-task.ts"],
+  "sourcesContent": ["import { task } from \"@trigger.dev/sdk/v3\";\r\n\r\nexport const testTask = task({\r\n  id: \"test-task\",\r\n  run: async (payload: { message: string }) => {\r\n    console.log(\"🚀 Test task started with message:\", payload.message);\r\n    \r\n    // Simulate work with 1 second delay\r\n    await new Promise((resolve) => setTimeout(resolve, 1000));\r\n    \r\n    console.log(\"✅ Test task completed\");\r\n    \r\n    return {\r\n      success: true,\r\n      message: `Task completed successfully with input: ${payload.message}`,\r\n      timestamp: new Date().toISOString(),\r\n    };\r\n  },\r\n});\r\n"],
+  "mappings": ";;;;;;;;;;AAAA;AAEO,IAAM,WAAW,KAAK;AAAA,EAC3B,IAAI;AAAA,EACJ,KAAK,8BAAO,YAAiC;AAC3C,YAAQ,IAAI,sCAAsC,QAAQ,OAAO;AAGjE,UAAM,IAAI,QAAQ,CAAC,YAAY,WAAW,SAAS,GAAI,CAAC;AAExD,YAAQ,IAAI,uBAAuB;AAEnC,WAAO;AAAA,MACL,SAAS;AAAA,MACT,SAAS,2CAA2C,QAAQ,OAAO;AAAA,MACnE,YAAW,oBAAI,KAAK,GAAE,YAAY;AAAA,IACpC;AAAA,EACF,GAbK;AAcP,CAAC;",
+  "names": []
+}
