@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["../../../../../../../trigger/execute-text-node.ts"],
-  "sourcesContent": ["import { task } from \"@trigger.dev/sdk/v3\";\r\n\r\nexport const executeTextNode = task({\r\n  id: \"execute-text-node\",\r\n  run: async (payload: { text: string }) => {\r\n    console.log(\"🚀 execute-text-node received:\", payload.text);\r\n\r\n    // Simulate processing time\r\n    await new Promise((resolve) => setTimeout(resolve, 500));\r\n\r\n    const output = `Processed text: ${payload.text}`;\r\n\r\n    console.log(\"✅ execute-text-node result:\", output);\r\n\r\n    return {\r\n      output,\r\n    };\r\n  },\r\n});\r\n"],
-  "mappings": ";;;;;;;;;;AAAA;AAEO,IAAM,kBAAkB,KAAK;AAAA,EAClC,IAAI;AAAA,EACJ,KAAK,8BAAO,YAA8B;AACxC,YAAQ,IAAI,kCAAkC,QAAQ,IAAI;AAG1D,UAAM,IAAI,QAAQ,CAAC,YAAY,WAAW,SAAS,GAAG,CAAC;AAEvD,UAAM,SAAS,mBAAmB,QAAQ,IAAI;AAE9C,YAAQ,IAAI,+BAA+B,MAAM;AAEjD,WAAO;AAAA,MACL;AAAA,IACF;AAAA,EACF,GAbK;AAcP,CAAC;",
-  "names": []
-}
