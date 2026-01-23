@@ -2,7 +2,7 @@
 
 import { Node } from 'reactflow';
 import { WorkflowRun } from '@/types/workflow';
-import { Clock, CheckCircle2, XCircle } from 'lucide-react';
+import { Clock, CheckCircle2, XCircle, Settings, ChevronRight } from 'lucide-react';
 
 interface RightSidebarProps {
   selectedNode: Node | null;
@@ -18,68 +18,82 @@ export default function RightSidebar({ selectedNode, workflowHistory, mobileOpen
   return (
     <>
       {/* Desktop */}
-      <div className="hidden md:flex w-80 bg-[#0B0F14] border-l border-[#1F2937] flex-col h-full">
-      {/* Header */}
-      <div className="p-4 border-b border-[#1F2937]">
-        <h2 className="text-lg font-semibold text-gray-100">
-          {selectedNode ? 'Node Settings' : 'Workflow History'}
-        </h2>
-      </div>
+      <>
+        {/* Desktop */}
+        <div className="hidden md:flex w-80 bg-[#0B0F14] border-l border-[#1F2937] flex-col h-full z-20 shadow-2xl">
+          {/* Header */}
+          <div className="p-5 border-b border-[#1F2937]">
+            <h2 className="text-sm font-bold text-gray-400 uppercase tracking-widest">
+              {selectedNode ? 'Properties' : 'Run History'}
+            </h2>
+          </div>
 
-      {/* Content */}
-      <div className="flex-1 overflow-y-auto p-4">
-        {!selectedNode ? (
-          // No node selected - show workflow history
-          workflowHistory.length === 0 ? (
-            <div className="text-center py-12">
-              <div className="text-gray-500 mb-2">
-                <svg className="w-16 h-16 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <p className="text-gray-400 text-sm">No runs yet</p>
-              <p className="text-gray-600 text-xs mt-1">
-                Execute your workflow to see history
-              </p>
-            </div>
-          ) : (
-            <WorkflowHistory history={workflowHistory} />
-          )
-        ) : (
-          // Node selected - show settings based on node type
-          <NodeSettings node={selectedNode} />
-        )}
-      </div>
-      </div>
-
-      {/* Mobile drawer */}
-      <div className={`md:hidden fixed inset-y-16 right-0 z-50 w-80 transform bg-[#0B0F14] border-l border-[#1F2937] transition-transform ${mobileOpen ? 'translate-x-0' : 'translate-x-full'}`} style={{ boxShadow: 'rgba(2,6,23,0.6) 0px 8px 24px' }}>
-        <div className="p-4 border-b border-[#1F2937] flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-gray-100">{selectedNode ? 'Node Settings' : 'Workflow History'}</h2>
-          <button onClick={() => onClose?.()} className="p-1 rounded-md text-gray-400 hover:bg-[#1a1f2e]">Close</button>
-        </div>
-        <div className="flex-1 overflow-y-auto p-4">
-          {!selectedNode ? (
-            workflowHistory.length === 0 ? (
-              <div className="text-center py-12">
-                <div className="text-gray-500 mb-2">
-                  <svg className="w-16 h-16 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
+          {/* Content */}
+          <div className="flex-1 overflow-y-auto p-5 scrollbar-thin scrollbar-thumb-[#1F2937]">
+            {!selectedNode ? (
+              workflowHistory.length === 0 ? (
+                <div className="text-center py-20 px-4">
+                  <div className="w-16 h-16 bg-[#1a1f2e] rounded-2xl flex items-center justify-center mx-auto mb-6 border border-[#2d3548]">
+                    <Clock className="w-8 h-8 text-gray-600" />
+                  </div>
+                  <p className="text-gray-400 text-sm font-semibold">No runs yet</p>
+                  <p className="text-gray-600 text-xs mt-2 leading-relaxed">
+                    Execute your workflow to see<br />detailed execution history.
+                  </p>
                 </div>
-                <p className="text-gray-400 text-sm">No runs yet</p>
-                <p className="text-gray-600 text-xs mt-1">Execute your workflow to see history</p>
-              </div>
+              ) : (
+                <WorkflowHistory history={workflowHistory} />
+              )
             ) : (
-              <WorkflowHistory history={workflowHistory} />
-            )
-          ) : (
-            <NodeSettings node={selectedNode} />
-          )}
+              <NodeSettings node={selectedNode} />
+            )}
+          </div>
         </div>
-      </div>
 
-      {mobileOpen && <div className="md:hidden fixed inset-0 z-40 bg-black/40" onClick={() => onClose?.()} />}
+        {/* Mobile drawer */}
+        <div className={`md:hidden fixed inset-y-0 right-0 z-[110] w-[85%] max-w-sm transform bg-[#0B0F14] border-l border-[#1F2937] transition-all duration-500 cubic-bezier(0.4, 0, 0.2, 1) ${mobileOpen ? 'translate-x-0 shadow-[0_0_100px_rgba(0,0,0,0.8)]' : 'translate-x-full'}`}>
+          <div className="flex flex-col h-full safe-area-inset-top">
+            <div className="p-5 border-b border-[#1F2937] flex items-center justify-between bg-[#1a1f2e]/20">
+              <div className="flex items-center space-x-3">
+                <div className="w-8 h-8 rounded-lg bg-[#6366F1] flex items-center justify-center">
+                  <Settings className="w-4 h-4 text-white" />
+                </div>
+                <h2 className="text-lg font-bold text-white">{selectedNode ? 'Node Settings' : 'Workflow History'}</h2>
+              </div>
+              <button
+                onClick={() => onClose?.()}
+                className="p-2 rounded-xl bg-[#1a1f2e] text-gray-400 hover:text-white border border-[#2d3548]"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto p-5 pb-10">
+              {!selectedNode ? (
+                workflowHistory.length === 0 ? (
+                  <div className="text-center py-20">
+                    <div className="w-16 h-16 bg-[#1a1f2e] rounded-2xl flex items-center justify-center mx-auto mb-6 border border-[#2d3548]">
+                      <Clock className="w-8 h-8 text-gray-600" />
+                    </div>
+                    <p className="text-gray-400 text-sm font-bold">No history available</p>
+                    <p className="text-gray-600 text-xs mt-2">Run the workflow to see logs</p>
+                  </div>
+                ) : (
+                  <WorkflowHistory history={workflowHistory} />
+                )
+              ) : (
+                <NodeSettings node={selectedNode} />
+              )}
+            </div>
+          </div>
+        </div>
+
+        {mobileOpen && (
+          <div
+            className="md:hidden fixed inset-0 z-[105] bg-black/60 backdrop-blur-sm transition-opacity duration-500"
+            onClick={() => onClose?.()}
+          />
+        )}
+      </>
     </>
   );
 }
@@ -115,9 +129,8 @@ function WorkflowHistory({ history }: { history: WorkflowRun[] }) {
               ) : (
                 <XCircle className="w-4 h-4 text-red-400" />
               )}
-              <span className={`text-sm font-medium ${
-                run.status === 'completed' ? 'text-green-400' : 'text-red-400'
-              }`}>
+              <span className={`text-sm font-medium ${run.status === 'completed' ? 'text-green-400' : 'text-red-400'
+                }`}>
                 {run.status === 'completed' ? 'Completed' : 'Error'}
               </span>
             </div>
@@ -125,12 +138,12 @@ function WorkflowHistory({ history }: { history: WorkflowRun[] }) {
               {formatDuration(run.duration)}
             </span>
           </div>
-          
+
           <div className="flex items-center space-x-2 text-xs text-gray-400">
             <Clock className="w-3 h-3" />
             <span>{formatDate(run.timestamp)}</span>
           </div>
-          
+
           <div className="mt-2 text-xs text-gray-500 font-mono">
             {run.runId}
           </div>

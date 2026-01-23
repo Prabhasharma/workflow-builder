@@ -63,55 +63,49 @@ export default function TopBar({ nodes, edges, status, onRunWorkflow, workflowNa
   const statusDisplay = getStatusDisplay();
 
   return (
-    <div className="h-12 md:h-16 bg-[#0B0F14] border-b border-[#1F2937] flex items-center justify-between px-2 md:px-6 fixed top-0 left-0 right-0 z-10">
+    <div className="h-14 md:h-16 bg-[#0B0F14]/80 backdrop-blur-md border-b border-[#1F2937] flex items-center justify-between px-3 md:px-6 fixed top-0 left-0 right-0 z-[100]">
       {/* Left side - Workflow Name */}
-      <div className="flex items-center space-x-2 md:space-x-4">
-        {/* Mobile menu button */}
+      <div className="flex items-center flex-1 min-w-0 mr-2 md:mr-0">
         <button
           onClick={() => (onToggleLeft ? onToggleLeft() : undefined)}
-          className="md:hidden mr-1 p-2 rounded-md hover:bg-[#1a1f2e] text-gray-400"
+          className="md:hidden p-2 -ml-2 rounded-lg hover:bg-[#1a1f2e] text-gray-400 active:scale-95 transition-all"
           aria-label="Toggle nodes sidebar"
         >
           <Menu className="w-5 h-5" />
         </button>
-        {isEditingName ? (
-          <input
-            type="text"
-            value={workflowName}
-            onChange={(e) => setWorkflowName(e.target.value)}
-            onBlur={() => setIsEditingName(false)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                setIsEditingName(false);
-              }
-            }}
-            className="text-lg font-semibold text-gray-100 bg-[#1a1f2e] border border-[#4B5563] rounded px-3 py-1 focus:outline-none focus:border-[#6366F1] transition-colors"
-            autoFocus
-          />
-        ) : (
-          <h1
-            className="text-base md:text-lg font-semibold text-gray-100 cursor-pointer hover:text-white transition-colors px-2 md:px-3 py-1 rounded hover:bg-[#1a1f2e]"
-            onClick={() => setIsEditingName(true)}
-          >
-            {workflowName}
-          </h1>
-        )}
+
+        <div className="flex items-center min-w-0">
+          {isEditingName ? (
+            <input
+              type="text"
+              value={workflowName}
+              onChange={(e) => setWorkflowName(e.target.value)}
+              onBlur={() => setIsEditingName(false)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  setIsEditingName(false);
+                }
+              }}
+              className="text-sm md:text-lg font-semibold text-gray-100 bg-[#1a1f2e] border border-[#4B5563] rounded-lg px-2 md:px-3 py-1 focus:outline-none focus:border-[#6366F1] transition-all w-full max-w-[150px] md:max-w-xs"
+              autoFocus
+            />
+          ) : (
+            <h1
+              className="text-sm md:text-base lg:text-lg font-semibold text-gray-100 cursor-pointer hover:text-white transition-all px-2 py-1 rounded-lg hover:bg-[#1a1f2e] truncate"
+              onClick={() => setIsEditingName(true)}
+            >
+              {workflowName}
+            </h1>
+          )}
+        </div>
       </div>
 
       {/* Right side - Status and Actions */}
-      <div className="flex items-center space-x-2 md:space-x-6">
-        {/* Mobile settings button */}
-        <button
-          onClick={() => (onToggleRight ? onToggleRight() : undefined)}
-          className="md:hidden p-2 rounded-md hover:bg-[#1a1f2e] text-gray-400"
-          aria-label="Toggle settings sidebar"
-        >
-          <Settings className="w-5 h-5" />
-        </button>
-        {/* Status Indicator */}
-        <div className="flex items-center space-x-1 md:space-x-2">
-          {statusDisplay.icon}
-          <span className={`text-xs md:text-sm font-medium ${statusDisplay.color}`}>
+      <div className="flex items-center space-x-2 md:space-x-4">
+        {/* Status Indicator - Mobile optimized */}
+        <div className="hidden sm:flex items-center space-x-1 md:space-x-2 bg-[#1a1f2e] px-2 md:px-3 py-1.5 rounded-full border border-[#2d3548]">
+          <div className={`w-2 h-2 rounded-full ${status === 'running' ? 'bg-blue-400 animate-pulse' : status === 'completed' ? 'bg-green-400' : 'bg-gray-500'}`} />
+          <span className={`text-[10px] md:text-xs font-semibold uppercase tracking-wider ${statusDisplay.color}`}>
             {statusDisplay.text}
           </span>
         </div>
@@ -120,14 +114,24 @@ export default function TopBar({ nodes, edges, status, onRunWorkflow, workflowNa
         <button
           onClick={handleRunWorkflow}
           disabled={status === 'running'}
-          className="flex items-center space-x-1 md:space-x-2 px-3 md:px-5 py-2 bg-[#6366F1] text-white rounded-lg font-medium hover:bg-[#5558E3] focus:outline-none focus:ring-2 focus:ring-[#6366F1] focus:ring-offset-2 focus:ring-offset-[#0B0F14] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-[#6366F1]/20"
+          className="flex items-center space-x-1 md:space-x-2 px-3 md:px-5 py-2 bg-gradient-to-r from-[#6366F1] to-[#818CF8] text-white rounded-xl font-bold hover:shadow-[0_0_20px_rgba(99,102,241,0.4)] active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
         >
-          <Play className="w-4 h-4" />
-          <span className="text-xs md:text-base">Run</span>
+          <Play className="w-3.5 h-3.5 md:w-4 h-4 fill-current" />
+          <span className="text-xs md:text-sm">Run</span>
+        </button>
+
+        <div className="w-px h-6 bg-[#1F2937] mx-1 hidden md:block" />
+
+        <button
+          onClick={() => (onToggleRight ? onToggleRight() : undefined)}
+          className="p-2 rounded-lg hover:bg-[#1a1f2e] text-gray-400 active:scale-95 transition-all"
+          aria-label="Toggle settings sidebar"
+        >
+          <Settings className="w-5 h-5" />
         </button>
 
         {/* User Button */}
-        <div className="border-l border-[#1F2937] pl-2 md:pl-6 hidden md:block">
+        <div className="hidden md:block">
           <UserButton afterSignOutUrl="/login" />
         </div>
       </div>

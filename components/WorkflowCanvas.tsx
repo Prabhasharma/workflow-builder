@@ -49,11 +49,11 @@ interface WorkflowCanvasProps {
   onEdgesChange: (edges: Edge[]) => void;
 }
 
-export default function WorkflowCanvas({ 
-  selectedNodeId, 
+export default function WorkflowCanvas({
+  selectedNodeId,
   onNodeSelect,
   onNodesChange: onNodesUpdate,
-  onEdgesChange: onEdgesUpdate 
+  onEdgesChange: onEdgesUpdate
 }: WorkflowCanvasProps) {
   const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
@@ -182,7 +182,7 @@ export default function WorkflowCanvas({
         id: getNodeId(),
         type: type, // Use the node type from drag data
         position,
-        data: { 
+        data: {
           label,
           nodeType: type,
         },
@@ -201,12 +201,12 @@ export default function WorkflowCanvas({
     const onTouchStart = () => {
       try {
         document.body.style.overflow = 'hidden';
-      } catch (e) {}
+      } catch (e) { }
     };
     const onTouchEnd = () => {
       try {
         document.body.style.overflow = '';
-      } catch (e) {}
+      } catch (e) { }
     };
 
     const onAddNode = (e: any) => {
@@ -237,7 +237,7 @@ export default function WorkflowCanvas({
       window.removeEventListener('add-node', onAddNode as EventListener);
       try {
         document.body.style.overflow = '';
-      } catch (e) {}
+      } catch (e) { }
     };
   }, [reactFlowInstance, setNodes]);
 
@@ -251,7 +251,7 @@ export default function WorkflowCanvas({
 
     try {
       reactFlowInstance.fitView({ padding: 0.1 });
-    } catch (e) {}
+    } catch (e) { }
 
     let t: any = null;
     const onResize = () => {
@@ -259,7 +259,7 @@ export default function WorkflowCanvas({
       t = setTimeout(() => {
         try {
           reactFlowInstance.fitView({ padding: 0.1 });
-        } catch (e) {}
+        } catch (e) { }
       }, 120);
     };
 
@@ -310,14 +310,14 @@ export default function WorkflowCanvas({
           color="#1F2937"
           className="bg-[#0B0F14]"
         />
-        
+
         <Controls
           showZoom={true}
           showFitView={true}
           showInteractive={false}
           className="!bg-[#1a1f2e] !border-[#2d3548] !shadow-lg"
         />
-        
+
         <MiniMap
           nodeColor="#374151"
           nodeStrokeWidth={3}
@@ -391,9 +391,10 @@ export default function WorkflowCanvas({
             margin: 0 !important;
             padding: 0 !important;
             width: 100vw !important;
-            height: 100dvh !important;
-            overflow-x: hidden !important;
-            -webkit-overflow-scrolling: touch !important;
+            height: 100vh !important;
+            height: -webkit-fill-available !important;
+            overflow: hidden !important;
+            position: fixed !important;
             background: #0B0F14 !important;
           }
           .workflow-canvas-wrapper {
@@ -403,27 +404,32 @@ export default function WorkflowCanvas({
             top: 0 !important;
             bottom: 0 !important;
             width: 100vw !important;
-            height: 100dvh !important;
+            height: 100vh !important;
+            height: -webkit-fill-available !important;
             max-width: none !important;
             margin: 0 !important;
-            padding-top: 48px !important;
-            padding-bottom: 0 !important;
-            padding-left: env(safe-area-inset-left) !important;
-            padding-right: env(safe-area-inset-right) !important;
+            padding-top: 56px !important; /* Adjusted for h-14 TopBar */
+            padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+            padding-left: env(safe-area-inset-left, 0px) !important;
+            padding-right: env(safe-area-inset-right, 0px) !important;
             z-index: 0 !important;
             background: #0B0F14 !important;
           }
           .workflow-canvas {
             width: 100vw !important;
-            height: calc(100dvh - 48px) !important;
+            height: calc(100% - 56px) !important;
             overflow: hidden !important;
             touch-action: none !important;
             pointer-events: auto !important;
-            background: #0B0F14 !important;
           }
-          .workflow-canvas .react-flow__viewport {
-            touch-action: none !important;
-            pointer-events: auto !important;
+          .react-flow__controls {
+            bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+            left: 20px !important;
+          }
+          .react-flow__minimap {
+            bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+            right: 20px !important;
+            display: none; /* Hide minimap on mobile for more space */
           }
         }
       `}</style>

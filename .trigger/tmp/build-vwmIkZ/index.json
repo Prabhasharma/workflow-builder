@@ -1,0 +1,56 @@
+{
+  "configPath": "C:\\Users\\Pari Sharma\\OneDrive\\Desktop\\Workflow-Builder\\.trigger\\tmp\\build-vwmIkZ\\OneDrive\\Desktop\\Workflow-Builder\\trigger.config.mjs",
+  "customConditions": [
+  ],
+  "queues": [
+  ],
+  "runtime": "node",
+  "runtimeVersion": "22.13.0",
+  "tasks": [
+    {
+      "entryPoint": "C:\\Users\\Pari Sharma\\OneDrive\\Desktop\\Workflow-Builder\\.trigger\\tmp\\build-vwmIkZ\\OneDrive\\Desktop\\Workflow-Builder\\trigger\\workflow-execution-task.mjs",
+      "filePath": "trigger/workflow-execution-task.ts",
+      "id": "workflow-execution-task",
+      "maxDuration": 300
+    },
+    {
+      "entryPoint": "C:\\Users\\Pari Sharma\\OneDrive\\Desktop\\Workflow-Builder\\.trigger\\tmp\\build-vwmIkZ\\OneDrive\\Desktop\\Workflow-Builder\\trigger\\execute-crop-image-node.mjs",
+      "filePath": "trigger/execute-crop-image-node.ts",
+      "id": "execute-crop-image-node",
+      "maxDuration": 300
+    },
+    {
+      "entryPoint": "C:\\Users\\Pari Sharma\\OneDrive\\Desktop\\Workflow-Builder\\.trigger\\tmp\\build-vwmIkZ\\OneDrive\\Desktop\\Workflow-Builder\\trigger\\execute-extract-frame-node.mjs",
+      "filePath": "trigger/execute-extract-frame-node.ts",
+      "id": "execute-extract-frame-node",
+      "maxDuration": 300
+    },
+    {
+      "entryPoint": "C:\\Users\\Pari Sharma\\OneDrive\\Desktop\\Workflow-Builder\\.trigger\\tmp\\build-vwmIkZ\\OneDrive\\Desktop\\Workflow-Builder\\trigger\\execute-llm-node.mjs",
+      "filePath": "trigger/execute-llm-node.ts",
+      "id": "execute-llm-node",
+      "maxDuration": 300
+    },
+    {
+      "entryPoint": "C:\\Users\\Pari Sharma\\OneDrive\\Desktop\\Workflow-Builder\\.trigger\\tmp\\build-vwmIkZ\\OneDrive\\Desktop\\Workflow-Builder\\trigger\\execute-text-node.mjs",
+      "filePath": "trigger/execute-text-node.ts",
+      "id": "execute-text-node",
+      "maxDuration": 300
+    },
+    {
+      "entryPoint": "C:\\Users\\Pari Sharma\\OneDrive\\Desktop\\Workflow-Builder\\.trigger\\tmp\\build-vwmIkZ\\OneDrive\\Desktop\\Workflow-Builder\\trigger\\test-task.mjs",
+      "filePath": "trigger/test-task.ts",
+      "id": "test-task",
+      "maxDuration": 300
+    }
+  ],
+  "timings": {
+    "trigger/execute-crop-image-node.ts": 1.0979000000000383,
+    "trigger/execute-extract-frame-node.ts": 1.0518999999999892,
+    "trigger/execute-llm-node.ts": 2.5328999999999837,
+    "trigger/execute-text-node.ts": 0.8032000000000039,
+    "trigger/test-task.ts": 0.6028999999999769,
+    "trigger/workflow-execution-task.ts": 84.18949999999998
+  },
+  "workerEntryPoint": "C:\\Users\\Pari Sharma\\OneDrive\\Desktop\\Workflow-Builder\\.trigger\\tmp\\build-vwmIkZ\\AppData\\Local\\npm-cache\\_npx\\f51a09bd0abf5f10\\node_modules\\trigger.dev\\dist\\esm\\entryPoints\\dev-run-worker.mjs"
+}

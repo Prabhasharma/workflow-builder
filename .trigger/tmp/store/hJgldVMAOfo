@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../../../../trigger.config.ts"],
+  "sourcesContent": ["export default {\n  project: \"proj_lvqvcjyuyknvssmowqej\",\n  maxDuration: 300,\n  dirs: [\"./trigger\"],\n  build: {},\n};\nexport const resolveEnvVars = undefined;"],
+  "mappings": ";;;;;AAAA;AAAA,IAAO,yBAAQ;AAAA,EACb,SAAS;AAAA,EACT,aAAa;AAAA,EACb,MAAM,CAAC,WAAW;AAAA,EAClB,OAAO,CAAC;AACV;AACO,IAAM,iBAAiB;",
+  "names": []
+}
